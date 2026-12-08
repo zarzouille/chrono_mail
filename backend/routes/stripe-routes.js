@@ -1,7 +1,10 @@
 const express = require('express');
 const router  = express.Router();
 const Stripe  = require('stripe');
-const stripe  = new Stripe(process.env.STRIPE_SECRET_KEY);
+// Épingle explicitement la version d'API livrée avec le SDK au moment de
+// cette mise à jour (stripe 23.2.0) : sans ça, chaque bump du paquet
+// change silencieusement la version d'API utilisée pour tous les appels.
+const stripe  = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: '2026-11-18.endive' });
 const prisma  = require('../lib/prisma');
 const { requireAuth } = require('../lib/auth');
 const { APP_URL } = require('../lib/app-url');
@@ -42,13 +45,13 @@ router.post('/stripe/checkout', requireAuth, async (req, res) => {
         }
 
         const session = await stripe.checkout.sessions.create({
-            customer:              customerId,
-            payment_method_types:  ['card'],
-            line_items:            [{ price: priceId, quantity: 1 }],
-            mode:                  'subscription',
-            success_url:           `${APP_URL}/?checkout=success`,
-            cancel_url:            `${APP_URL}/?checkout=cancelled`,
-            allow_promotion_codes: true,
+            customer:                     customerId,
+            allowed_payment_method_types: ['card'],
+            line_items:                   [{ price: priceId, quantity: 1 }],
+            mode:                         'subscription',
+            success_url:                  `${APP_URL}/?checkout=success`,
+            cancel_url:                   `${APP_URL}/?checkout=cancelled`,
+            allow_promotion_codes:        true,
         });
 
         res.json({ url: session.url });
