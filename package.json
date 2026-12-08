@@ -7,7 +7,8 @@
     "start": "node backend/app.js",
     "dev": "nodemon backend/app.js",
     "test": "jest --forceExit --detectOpenHandles",
-    "seed:dev": "node scripts/seed-dev.js"
+    "seed:dev": "node scripts/seed-dev.js",
+    "prisma:deploy": "prisma generate && prisma db push"
   },
   "jest": {
     "setupFiles": [
