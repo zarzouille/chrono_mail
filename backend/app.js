@@ -76,7 +76,7 @@ app.use('/', stripeRoutes);
 // théorie, mais laisserait la route ouverte partout où la variable n'est
 // pas renseignée — c'est exactement ainsi qu'elle s'est retrouvée publique.
 const { previews } = require('./services/email-service');
-app.get('/email-preview/:template?', (req, res, next) => {
+app.get('/email-preview{/:template}', (req, res, next) => {
     if (process.env.EMAIL_PREVIEW !== 'true') return next();
     const name = req.params.template;
     if (!name || !previews[name]) {
