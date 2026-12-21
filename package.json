@@ -4,6 +4,7 @@
   "description": "Outil en ligne pour générer des countdowns pour l'emailing",
   "main": "backend/app.js",
   "scripts": {
+    "build": "prisma generate && prisma db push",
     "start": "node backend/app.js",
     "dev": "nodemon backend/app.js",
     "test": "jest --forceExit --detectOpenHandles",
